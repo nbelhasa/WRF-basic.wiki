@@ -10,7 +10,7 @@ For now you can use both directories:
 
 # Setting the environment
 When logging in you should be automatically in `/lus/home/$USER`. To set up the environment: 
-### `vi .bashrc`
+ `vi .bashrc`
 Add the following lines to the script: 
 
 `module load miniconda3 `
@@ -24,4 +24,4 @@ Add the following lines to the script:
 `module load cray-hdf5`
 
 After saving the changes execute the file by using: 
-### `. ~/.bashrc`
+`. ~/.bashrc`
