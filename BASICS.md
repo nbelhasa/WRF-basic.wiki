@@ -28,3 +28,6 @@ Add the following lines to the script:
 After saving the changes execute the file by using: 
 
 `. ~/.bashrc`
+
+
+To enable others to view your directory:
