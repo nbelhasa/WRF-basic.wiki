@@ -30,4 +30,20 @@ After saving the changes execute the file by using:
 `. ~/.bashrc`
 
 
-To enable others to view your directory:
+# chmod permissions
+To enable others to view and copy files from your home directory: 
+
+`cd /lus/home/`
+
+`chmod 755 $USER`
+
+To enable others to view and copy files from your scratch directory: 
+
+`cd /lus/scratch/`
+
+`chmod 755 $USER`
+
+_**NOTE: NEVER USE chmod 777 YOU WILL RUIN EVERYTHING AND CRY **_
+
+Use this website for reference https://chmodcommand.com/
+
