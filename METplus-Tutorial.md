@@ -151,3 +151,17 @@ This should display the usage information for the application.
                 sample_data-met_tool_wrapper-4.0.tgz
                 sample_data-precipitation-4.0.tgz
                 sample_data-s2s-4.0.tgz
+
+
+# Running METplus
+Review the Example.conf configuration file
+
+`less ${METPLUS_BUILD_BASE}/parm/use_cases/met_tool_wrapper/Example/Example.conf`
+
+Call the run_metplus.py script again, this time passing in the Example.conf configuration file and the tutorial.conf configuration file. You should see logs output to the screen.
+
+```
+run_metplus.py \
+${METPLUS_BUILD_BASE}/parm/use_cases/met_tool_wrapper/Example/Example.conf \
+${METPLUS_TUTORIAL_DIR}/tutorial.conf
+```
