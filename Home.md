@@ -5,3 +5,7 @@
 [Compiling WRF](https://github.com/nbelhasa/WRF-basic/wiki/Compiling-WRF)
 
 **METPLUS**
+
+[Pre: METplus Setup](https://github.com/nbelhasa/WRF-basic/wiki/METplus-Tutorial#metplus-setup)
+
+[Running METplus](https://github.com/nbelhasa/WRF-basic/wiki/METplus-Tutorial#running-metplus)
