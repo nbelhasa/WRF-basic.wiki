@@ -1,25 +1,39 @@
 To compile go to scratch:
 
-`cd /lus/scratch/$USER`
+```
+cd /lus/scratch/$USER
+```
 
 Copy zipped file:
 
-`cp /lus/home/chengw/wrf/ft/RALV4.2.2R0_with_WRFCHEM_opt46.tar .`
+```
+cp /lus/home/chengw/wrf/ft/RALV4.2.2R0_with_WRFCHEM_opt46.tar .
+```
 
 Unzip:
 
-`tar –xfv  RALV4.2.2R0_with_WRFCHEM_opt46.tar`
+```
+tar –xfv  RALV4.2.2R0_with_WRFCHEM_opt46.tar
+```
 
 
 Go to the directory and open the file:
 
-`cd RALV4.2.2R0_with_WRFCHEM_opt46`
+```
+cd RALV4.2.2R0_with_WRFCHEM_opt46
+```
 
-`vi compile_wrf.sh`
+```
+vi compile_wrf.sh
+```
 
 A few alterations have been made [HERE](https://github.com/nbelhasa/WRF-basic/blob/main/compile_wrf.sh) follow this script (You can copy and paste this script or move it to replace the one you have)
 
-After you're done use the command below to execute the script: `./compile_wrf.sh`
+After you're done use the command below to execute the script: 
+
+```
+./compile_wrf.sh
+```
 you will be prompted to choose an option. For now, choose `46` then you will be prompted to choose `1`. To skip this step you can remove the hash sign (#) in line 40 and 41
 
  The compilation will take more than an hour approximately. Open another terminal and go to the directory (/lus/scratch/$USER/RALV4.2.2R0_with_WRFCHEM_opt46) if everything is working correctly the log file (compile_real.log) should be increasing in size. 
