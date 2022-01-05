@@ -2,7 +2,9 @@
 
 To make sure that you'll be able to follow the wiki make sure that the command below echos your username. 
 
-`echo $USER`
+```
+echo $USER
+```
 
 For now you can use both directories: 
 * `/lus/home/$USER` is a permanent workspace.
@@ -10,38 +12,50 @@ For now you can use both directories:
 
 # Setting the environment
 When logging in you should be automatically in `/lus/home/$USER`. To set up the environment: 
- 
-`vi .bashrc`
 
+```
+vi .bashrc
+```
 Add the following lines to the script: 
 
-`module load miniconda3 `
-
-`source activate ncl_stable`
-
-`module load ncview`
-
-`module load cray-netcdf`
-
-`module load cray-hdf5`
+```
+module load miniconda3 
+source activate ncl_stable
+module load ncview
+module load cray-netcdf
+module load cray-hdf5
+```
 
 After saving the changes execute the file by using: 
 
-`. ~/.bashrc`
+
+```
+. ~/.bashrc
+```
 
 
 # chmod permissions
 To enable others to view and copy files from your home directory: 
 
-`cd /lus/home/`
 
-`chmod 755 $USER`
+```
+cd /lus/home/
+```
+
+```
+chmod 755 $USER
+```
 
 To enable others to view and copy files from your scratch directory: 
 
-`cd /lus/scratch/`
 
-`chmod 755 $USER`
+```
+cd /lus/scratch/
+```
+
+```
+chmod 755 $USER
+```
 
 _**NOTE: NEVER USE chmod 777 YOU WILL RUIN EVERYTHING AND CRY **_
 
