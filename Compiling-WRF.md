@@ -41,5 +41,12 @@ you will be prompted to choose an option. For now, choose `46` then you will be 
 After the process is complete you will find new .exe files in the (run) directory including
 `wrf.exe`, `tc.exe`, `real.exe`, `ndown.exe`, ...
 
+* wrf.exe (model executable)
+* real.exe (real data initialization)
+* ndown.exe (one-way nesting)
+* tc.exe (for tc bogusing--serial only)
+
+for idealized cases
+* ideal.exe (ideal case initialization)
 
 
