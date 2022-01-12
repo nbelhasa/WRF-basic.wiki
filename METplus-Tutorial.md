@@ -269,7 +269,7 @@ Next, open the PostScript output file. On some machines, the ghostview utility (
 gv ${METPLUS_TUTORIAL_DIR}/output/met_output/plot_data_plane/wrfprs_TMP_2m.ps
 ```
 
-# Plot NetCDF Data
+## Plot NetCDF Data
 
 Run Plot-Data-Plane to plot quantitative precipitation estimate (QPE) data from a CF-compliant NetCDF file. First run ncdump -h to take a look at the header:
 
@@ -322,10 +322,196 @@ DEBUG 4:       lead time: 000000
 DEBUG 4:       init time: 20170510_050000
 DEBUG 4:      accum time: 000000
 DEBUG 4:
-DEBUG 1: Creating postscript file: /lus/home/nalshamsi/METplus-tutorial/output/met_output/plot_data_plane/qpe_2017051005.ps
+DEBUG 1: Creating postscript file: /lus/home/$USER/METplus-tutorial/output/met_output/plot_data_plane/qpe_2017051005.ps
 DEBUG 4: draw_map() -> Plotting map data file: /lus/sw/.local/met-10.0.0/share/met/map/country_data
 DEBUG 4: draw_map() -> Plotting map data file: /lus/sw/.local/met-10.0.0/share/met/map/usa_state_data
 DEBUG 4: draw_map() -> Plotting map data file: /lus/sw/.local/met-10.0.0/share/met/map/major_lakes_data
+
+```
+
+The next example extracts specific time string from a precipitation analysis dataset:
+
+```
+ncdump -h \
+${METPLUS_DATA}/model_applications/precipitation/StageIV/2017050912_st4.nc
+```
+
+**OUTPUT:** Note the following from the header:
+
+```
+dimensions:
+    time = 4 ;
+    y = 428 ;
+    x = 614 ;
+    time1 = 1 ;
+variables:
+    float P06M_NONE(time, y, x) ;
+```
+
+Let's request specific time string, specify a title, and use the same plotting range as above, rather than defaulting to the range of input data values.
+
+```
+plot_data_plane \
+${METPLUS_DATA}/model_applications/precipitation/StageIV/2017050912_st4.nc \
+${METPLUS_TUTORIAL_DIR}/output/met_output/plot_data_plane/2017050912_st4.ps \
+'name = "P06M_NONE"; level = "(20170510_06,*,*)";' \
+-plot_range 0 101.086 -title "Precipitation Analysis"
+```
+
+**OUTPUT:** You should see the following:
+
+```
+DEBUG 1: Opening data file: /lus/scratch/fisherh/METplus_Data/model_applications/precipitation/StageIV/2017050912_st4.nc
+DEBUG 1: Creating postscript file: /lus/home/nalshamsi/METplus-tutorial/output/met_output/plot_data_plane/2017050912_st4.ps
+```
+
+Lastly, let's plot output a NetCDF mask file that was created by an earlier version of MET's Gen-Vx-Mask tool.
+
+```
+ncdump -h ${METPLUS_DATA}/met_test/data/poly/NCEP_masks/NCEP_Regions.nc
+```
+
+**OUTPUT:** We will plot the NCEP_Region_ID variable with only 2 dimensions:
+
+```
+variables:
+        float lat(lat, lon) ;
+```
+
+Let's specify a different color table rather than using the default one.
+
+```
+plot_data_plane \
+${METPLUS_DATA}/met_test/data/poly/NCEP_masks/NCEP_Regions.nc \
+${METPLUS_TUTORIAL_DIR}/output/met_output/plot_data_plane/NCEP_Regions.ps \
+'name = "NCEP_Region_ID"; level = "(*,*)";' \
+-color_table $MET_BUILD_BASE/share/met/colortables/NCL_colortables/rainbow.ctable
+```
+
+**OUTPUT:** You should see the following:
+
+```
+DEBUG 1: Opening data file: /lus/scratch/fisherh/METplus_Data/met_test/data/poly/NCEP_masks/NCEP_Regions.nc
+DEBUG 1: Creating postscript file: /lus/home/$USER/METplus-tutorial/output/met_output/plot_data_plane/NCEP_Regions.ps
+```
+
+Let's run the simplest of examples using sample data included with the MET release. The first step is to confirm that python script runs by itself, outside of MET.
+
+```
+python3 ${METPLUS_DATA}/met_test/scripts/python/read_ascii_numpy.py \
+${METPLUS_DATA}/met_test/data/python/fcst.txt Forecast
+```
+
+This sample read_ascii_numpy.py script reads data from the input fcst.txt ASCII file and gives it a name, Forecast. Always run new python scripts on the command line first to confirm there aren't any syntax errors in the script itself. 
+
+Next, let's run Plot-Data-Plane using this python script to define the input data. As described in The Field String, this is done with the name configuration string and the level string does not apply.
+
+```
+plot_data_plane \
+PYTHON_NUMPY \
+${METPLUS_TUTORIAL_DIR}/output/met_output/plot_data_plane/python_fcst.ps \
+'name = "${METPLUS_DATA}/met_test/scripts/python/read_ascii_numpy.py ${METPLUS_DATA}/met_test/data/python/fcst.txt Forecast";'
+```
+
+**OUTPUT:** You should see the following:
+
+```
+DEBUG 1: Opening data file: PYTHON_NUMPY
+Input File: '/lus/scratch/fisherh/METplus_Data/met_test/data/python/fcst.txt'
+Data Name : 'Forecast'
+Data Shape: (129, 185)
+Data Type:  dtype('float64')
+Attributes: {'valid': '20050807_120000', 'init': '20050807_000000', 'lead': '120000', 'accum': '120000', 'name': 'Forecast', 'long_name': 'Forecast_word', 'level': 'Surface', 'units': 'None', 'grid': {'type': 'Lambert Conformal', 'hemisphere': 'N', 'name': 'FooGrid', 'scale_lat_1': 25.0, 'scale_lat_2': 25.0, 'lat_pin': 12.19, 'lon_pin': -135.459, 'x_pin': 0.0, 'y_pin': 0.0, 'lon_orient': -95.0, 'd_km': 40.635, 'r_km': 6371.2, 'nx': 185, 'ny': 129}}
+DEBUG 1: Creating postscript file: /lus/home/nalshamsi/METplus-tutorial/output/met_output/plot_data_plane/python_fcst.ps
+```
+
+Since there is no input_filename to be specified as the first required argument for Plot-Data-Plane, we provide the constant string PYTHON_NUMPY in that spot. This triggers Plot-Data-Plane to interpret the field string as a python embedding script to be run. Specifying PYTHON_XARRAY also works but requires slightly different conventions in the python embedding script.
+
+The following command just uses that version of python that is already present in your path:
+
+```
+export MET_PYTHON_EXE=`which python3`
+```
+
+Rerunning the command from above should produce the same result, but if you look closely at the log messages, you'll see that your custom python version writes a temporary file, and MET's compile time python version reads data from it.
+
+```
+plot_data_plane \
+PYTHON_NUMPY \
+${METPLUS_TUTORIAL_DIR}/output/met_output/plot_data_plane/python_fcst.ps \
+'name = "${METPLUS_DATA}/met_test/scripts/python/read_ascii_numpy.py ${METPLUS_DATA}/met_test/data/python/fcst.txt Forecast";'
+```
+
+# PCP-COMBINE
+
+The PCP-Combine tool is used (if needed) to add, subtract, or sum accumulated precipitation from several gridded data files into a single NetCDF file containing the desired accumulation period. Its NetCDF output may be used as input to the MET statistics tools. PCP-Combine may be configured to combine any gridded data field you'd like. However, all gridded data files being combined must have already been placed on a common grid. The copygb utility is recommended for re-gridding GRIB files. In addition, the PCP-Combine tool will only sum model files with the same initialization time unless it is configured to ignore the initialization time.
+
+```
+pcp_combine
+```
+
+**OUTPUT:** You should see the following:
+
+```
+*** Model Evaluation Tools (METV10.0.0) ***
+
+Usage: pcp_combine
+        [-sum] sum_args |
+        -add input_files |
+        -subtract input_files |
+        -derive stat_list input_files
+        out_file
+        [-field string]
+        [-name list]
+        [-vld_thresh n]
+        [-log file]
+        [-v level]
+        [-compress level]
+
+        where   "-sum sum_args" indicates that data from multiple files should be summed up using the arguments provided.
+                "-add input_files" indicates that data from one or more input files should be added together.
+                "-subtract input_files" indicates that data from exactly two input files should be subtracted.
+                "-derive stat_list input_files" indicates that the comma-separated list of statistics in "stat_list"
+                (sum, min, max, range, mean, stdev, vld_count) should be derived from one or more input files.
+                "out_file" is the name of the output NetCDF file to be written (required).
+                "-field string" may be used multiple times to define the data to be processed (optional).
+                "-name list" is a comma-separated list of output variable names to be written to the "out_file" (optional).
+                "-vld_thresh" overrides the default required ratio of valid data (1) (optional).
+                "-log file" write log messages to the specified file (optional).
+                "-v level" overrides the default level of logging (2) (optional).
+                "-compress level" overrides the compression level of NetCDF variable (0) (optional).
+
+        SUM_ARGS:
+                init_time
+                in_accum
+                valid_time
+                out_accum
+                [-pcpdir path]
+                [-pcprx reg_exp]
+
+                where   "init_time" is the initialization time of the input data files in YYYYMMDD[_HH[MMSS]] format (required).
+                        "in_accum" is the accumulation interval of the input data files in HH[MMSS] format (required).
+                        "valid_time" is the desired output valid time in YYYYMMDD[_HH[MMSS]] format (required).
+                        "out_accum" is the desired output accumulation interval in HH[MMSS] format (required).
+                        "-pcpdir path" is used one or more times to override the default search directory (.) and allows wildcards (optional).
+                        "-pcprx reg_exp" overrides the default regular expression for input file naming convention (.*) (optional).
+
+                Note:   Specifying "-sum" is not required since it is the default behavior.
+                        Note: Set "init_time" to 00000000_000000 when summing observation files.
+
+        INPUT_FILES:
+                file_1 config_str_1 ... file_n config_str_n |
+                file_1 ... file_n |
+                input_file_list
+
+                where   "file_i" is the name of the i-th input gridded data file.
+                        "config_str_i" is the field to be extracted from the i-th gridded data file.
+                        "input_file_list" is an ASCII file containing a list of gridded data files.
+
+                Note:   For "-subtract", exactly 2 input files must be specified.
+                Note:   The "-field" option is required unless a "config_str" is specified for each input file.
+                Note:   The "config_str" and "-field" strings may be set to a timestring in HH[MMSS] format
+                        for accumulated precipitation or a full configuration string.
 
 ```
 
