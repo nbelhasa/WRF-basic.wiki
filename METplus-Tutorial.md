@@ -28,7 +28,7 @@ OBTAIN THE TUTORIAL SETUP SCRIPT
 
 `cd /lus/home/$USER/METplus-tutorial`
 
-`source METplus-4.0.0_TutorialSetup.sh`
+`source /lus/home/$USER/METplus-tutorial/METplus-4.0.0_TutorialSetup.sh`
 
 `which run_metplus.py`
 
