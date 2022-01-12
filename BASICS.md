@@ -58,7 +58,7 @@ cd /lus/scratch/
 chmod 755 $USER
 ```
 
-_**NOTE: NEVER USE chmod 777 YOU WILL RUIN EVERYTHING AND CRY **_
+_**NOTE: NEVER USE chmod 777 YOU WILL RUIN EVERYTHING **_
 
 Use this website for reference https://chmodcommand.com/
 
