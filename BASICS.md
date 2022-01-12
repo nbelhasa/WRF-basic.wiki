@@ -24,6 +24,7 @@ source activate ncl_stable
 module load ncview
 module load cray-netcdf
 module load cray-hdf5
+source /lus/home/$USER/METplus-tutorial/METplus-4.0.0_TutorialSetup.sh
 ```
 
 After saving the changes execute the file by using: 
