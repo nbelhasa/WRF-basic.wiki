@@ -186,3 +186,69 @@ Check the directory that corresponds to the config.OUTPUT_BASE value that you se
 ```
 ls ${METPLUS_TUTORIAL_DIR}/output/changed
 ```
+
+`logs .......   metplus_final.conf    .......  tmp`
+
+# Plot-Data-Plane
+The Plot-Data-Plane tool reads a single 2-dimensional field of gridded data from the specified input file and writes a PostScript output file containing a spatial plot of the data. It plots the data using a configurable color table that is automatically rescaled to the range of values found by default.
+
+```
+plot_data_plane
+```
+
+
+OUTPUT: 
+
+
+```
+*** Model Evaluation Tools (METV10.0.0) ***
+
+Usage: plot_data_plane
+        input_filename
+        output_filename
+        field_string
+        [-color_table color_table_name]
+        [-plot_range min max]
+        [-title title_string]
+        [-log file]
+        [-v level]
+
+        where   "input_filename" is the name of a  gridded data file to be plotted (required).
+                "output_filename" is the name of the output PostScript file to be written (required).
+                "field_string" defines the data to be plotted from the input file (required).
+                "-color_table color_table_name" overrides the default color table ("colortables/met_default.ctable") (optional).
+                "-plot_range min max" defines the range of the data to be plotted (optional).
+                "-title title_string" specifies the plot title string (optional).
+                "-log file" outputs log messages to the specified file (optional).
+                "-v level" overrides the default level of logging (2) (optional).
+
+```
+
+Start by creating a directory for our Plot-Data-Plane output:
+
+```
+mkdir -p ${METPLUS_TUTORIAL_DIR}/output/met_output/plot_data_plane
+```
+
+```
+cd ${METPLUS_TUTORIAL_DIR}/output/met_output/plot_data_plane
+```
+
+Next, run Plot-Data-Plane to plot 2-meter temperature from a GRIB1 input file:
+
+```
+plot_data_plane \
+${METPLUS_DATA}/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_12.tm00_G212 \
+${METPLUS_TUTORIAL_DIR}/output/met_output/plot_data_plane/wrfprs_TMP_2m.ps \
+'name = "TMP"; level = "Z2";'
+```
+
+**OUTPUT:**
+The default verbosity level of 2 only prints log messages about input and output files.
+
+```
+DEBUG 1: Opening data file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_12.tm00_G212
+DEBUG 1: Creating postscript file: /lus/home/$USER/METplus-tutorial/output/met_output/plot_data_plane/wrfprs_TMP_2m.ps
+
+```
+
