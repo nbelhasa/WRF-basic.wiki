@@ -167,3 +167,22 @@ run_metplus.py \
 ${METPLUS_BUILD_BASE}/parm/use_cases/met_tool_wrapper/Example/Example.conf \
 ${METPLUS_TUTORIAL_DIR}/tutorial.conf
 ```
+
+The last line should look something like this :
+
+`01/12 07:12:44.312 metplus (met_util.py:212) INFO: METplus has successfully finished running.`
+
+Now run METplus passing in the Example.conf and tutorial.conf files from the previous run AND an explicit override of the OUTPUT_BASE variable
+
+```
+run_metplus.py \
+${METPLUS_BUILD_BASE}/parm/use_cases/met_tool_wrapper/Example/Example.conf \
+${METPLUS_TUTORIAL_DIR}/tutorial.conf \
+config.OUTPUT_BASE=${METPLUS_TUTORIAL_DIR}/output/changed
+```
+
+Check the directory that corresponds to the config.OUTPUT_BASE value that you set in the command line override. 
+
+```
+ls ${METPLUS_TUTORIAL_DIR}/output/changed
+```
