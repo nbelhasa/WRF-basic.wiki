@@ -2,6 +2,8 @@ To compile go to scratch:
 
 ```
 cd /lus/scratch/$USER
+mkdir wrf
+cd wrf
 ```
 
 Copy zipped file:
@@ -13,14 +15,15 @@ cp /lus/home/chengw/wrf/ft/RALV4.2.2R0_with_WRFCHEM_opt46.tar .
 Unzip:
 
 ```
-tar –xfv  RALV4.2.2R0_with_WRFCHEM_opt46.tar
+tar -xvf  RALV4.2.2R0_with_WRFCHEM_opt46.tar
+rm -rf RALV4.2.2R0_with_WRFCHEM_opt46.tar
+mv RALV4.2.2R0_with_WRFCHEM_opt46 wrfbase
 ```
-
 
 Go to the directory and open the file:
 
 ```
-cd RALV4.2.2R0_with_WRFCHEM_opt46
+cd wrfbase
 ```
 
 ```
