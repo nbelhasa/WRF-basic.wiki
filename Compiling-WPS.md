@@ -56,10 +56,3 @@ The compilation will take approximately 3 to 10 minutes. After the compilation i
 * geogrid.exe  -> think **geo**graphical : define size/location of model domains and interpolate static terrestrial fields to simulation grids
 * metgrid.exe  -> think **met**eorological : Horizontally interpolate meteorological fields (from ungrib) to simulation grids (defined by geogrid)
 * ungrib.exe   -> think **un**+**grib** : Extract meteorological fields from GRIB files
-
-After compilation, you need to re-do the steps [HERE](https://github.com/nbelhasa/WRF-basic/wiki/Compiling-WRF):
-```
-cd ../wrfbase
-./compile_wrf.sh
-```
-you will be prompted to choose an option. For now, choose 46 then you will be prompted to choose 1. To skip this step you can remove the hash sign (#) in line 40 and 41
