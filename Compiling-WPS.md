@@ -26,7 +26,7 @@ mv WPS-4.2_mine wps
 
 ```
 
-Create soft link
+Create soft link (Symbolic link): A link is a pointer to a file. Creating links is a kind of shortcuts to access a file. Links allow more than one file name to refer to the same file, elsewhere. 
 ```
 ln -sf /lus/scratch/$USER/wrf/wrfbase WRFV3
 ```
