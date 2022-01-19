@@ -515,3 +515,66 @@ Usage: pcp_combine
 
 ```
 
+Start by making an output directory for PCP-Combine and changing directories:
+
+```
+mkdir -p ${METPLUS_TUTORIAL_DIR}/output/met_output/pcp_combine
+cd ${METPLUS_TUTORIAL_DIR}/output/met_output/pcp_combine
+```
+
+Now let's run PCP-Combine twice using some sample data that's included with the MET tarball:
+
+```
+pcp_combine \
+-sum 20050807_000000 3 20050807_120000 12 \
+sample_fcst_12L_2005080712V_12A.nc \
+-pcpdir ${METPLUS_DATA}/met_test/data/sample_fcst/2005080700
+```
+
+**OUTPUT:** You should see the following:
+
+```
+DEBUG 2: Performing sum command: Init/In_Accum/Valid/Out_Accum Times = 20050807_000000/030000/20050807_120000/120000
+DEBUG 2: Searching for 4 files with accumulation times of 030000 to sum to a total accumulation time of 120000.
+DEBUG 1: [1] File /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_12.tm00_G212 matches valid time of 20050807_120000
+DEBUG 1: [2] File /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_09.tm00_G212 matches valid time of 20050807_090000
+DEBUG 1: [3] File /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_06.tm00_G212 matches valid time of 20050807_060000
+DEBUG 1: [4] File /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_03.tm00_G212 matches valid time of 20050807_030000
+DEBUG 1: [1] Reading input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_12.tm00_G212
+DEBUG 1: Reading data (name="APCP"; level="A030000";) from input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_12.tm00_G212
+DEBUG 1: [2] Reading input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_09.tm00_G212
+DEBUG 1: Reading data (name="APCP"; level="A030000";) from input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_09.tm00_G212
+DEBUG 1: [3] Reading input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_06.tm00_G212
+DEBUG 1: Reading data (name="APCP"; level="A030000";) from input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_06.tm00_G212
+DEBUG 1: [4] Reading input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_03.tm00_G212
+DEBUG 1: Reading data (name="APCP"; level="A030000";) from input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_fcst/2005080700/wrfprs_ruc13_03.tm00_G212
+DEBUG 1: Creating output file: sample_fcst_12L_2005080712V_12A.nc
+DEBUG 2: Writing output variable "APCP_12" for the "sum" of "APCP/A030000".
+DEBUG 1: Closing output file: sample_fcst_12L_2005080712V_12A.nc
+```
+
+
+Command: 
+
+```
+pcp_combine \
+-sum 00000000_000000 1 20050807_120000 12 \
+sample_obs_12L_2005080712V_12A.nc \
+-pcpdir ${METPLUS_DATA}/met_test/data/sample_obs/ST2ml
+```
+
+**OUTPUT:** You should see the following:
+
+```
+..
+/lus/scratch/fisherh/METplus_Data/met_test/data/sample_obs/ST2ml/ST2ml2005080703.Grb_G212
+DEBUG 1: Reading data (name="APCP"; level="A010000";) from input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_obs/ST2ml/ST2ml2005080703.Grb_G212
+DEBUG 1: [11] Reading input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_obs/ST2ml/ST2ml2005080702.Grb_G212
+DEBUG 1: Reading data (name="APCP"; level="A010000";) from input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_obs/ST2ml/ST2ml2005080702.Grb_G212
+DEBUG 1: [12] Reading input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_obs/ST2ml/ST2ml2005080701.Grb_G212
+DEBUG 1: Reading data (name="APCP"; level="A010000";) from input file: /lus/scratch/fisherh/METplus_Data/met_test/data/sample_obs/ST2ml/ST2ml2005080701.Grb_G212
+DEBUG 1: Creating output file: sample_obs_12L_2005080712V_12A.nc
+DEBUG 2: Writing output variable "APCP_12" for the "sum" of "APCP/A010000".
+DEBUG 1: Closing output file: sample_obs_12L_2005080712V_12A.nc
+
+```
