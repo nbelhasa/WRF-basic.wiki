@@ -9,6 +9,7 @@ cd wrf
 Copy zipped file:
 
 ```
+cp /lus/home/chengw/wrf/ft/RALV4.2.2R0_with_WRFCHEM_opt46.tar /lus/home/$USER/wrf/code/
 cp /lus/home/chengw/wrf/ft/RALV4.2.2R0_with_WRFCHEM_opt46.tar .
 ```
 
