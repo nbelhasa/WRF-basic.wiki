@@ -3,7 +3,8 @@
 
 **WRF**
 
-[Compiling WRF](https://github.com/nbelhasa/WRF-basic/wiki/Compiling-WRF)
+Step 1: [Compiling WRF](https://github.com/nbelhasa/WRF-basic/wiki/Compiling-WRF)
+Step 2: [Compiling WPS](https://github.com/nbelhasa/WRF-basic/wiki/Compiling-WPS)
 
 [Change WRF Domains](https://github.com/nbelhasa/WRF-basic/wiki/Change-WRF-Domains)
 
