@@ -1,3 +1,5 @@
+https://dtcenter.org/metplus-practical-session-guide-version-4-0/session-1-metplus-setupgrid-grid
+
 # METplus Setup
 
 
