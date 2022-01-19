@@ -1,7 +1,7 @@
 
 Change directory and copy zipped file to your home directory for safe keeping
 ```
-cd /lus/scratch/nalshamsi/wrf
+cd /lus/scratch/$USER/wrf
 cp /lus/home/ashalaby/WPS-4.2_mine.tar /lus/home/$USER/wrf/code/
 ```
 
