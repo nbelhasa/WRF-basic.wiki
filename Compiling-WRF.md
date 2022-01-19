@@ -19,6 +19,9 @@ tar -xvf  RALV4.2.2R0_with_WRFCHEM_opt46.tar
 rm -rf RALV4.2.2R0_with_WRFCHEM_opt46.tar
 mv RALV4.2.2R0_with_WRFCHEM_opt46 wrfbase
 ```
+The last command `mv RALV4.2.2R0_with_WRFCHEM_opt46 wrfbase` is used to rename the directory to wrfbase. for example: To rename file A to file A1 use `mv A A1`
+
+
 
 Go to the directory and open the file:
 
@@ -30,7 +33,19 @@ cd wrfbase
 vi compile_wrf.sh
 ```
 
-A few alterations have been made [HERE](https://github.com/nbelhasa/WRF-basic/blob/main/compile_wrf.sh) follow this script (You can copy and paste this script or move it to replace the one you have)
+A few alterations have been made [HERE](https://github.com/nbelhasa/WRF-basic/blob/main/compile_wrf.sh) or refer to the lines bellow: 
+```
+./clean -a
+
+rm -rf compile_real.log
+./configure
+#./configure << EOF
+$conf
+1
+#EOF
+./compile em_real &> compile_real.log
+#./compile em_real
+```
 
 After you're done use the command below to execute the script: 
 
