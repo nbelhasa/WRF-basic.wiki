@@ -664,7 +664,7 @@ In the above example, we used a wildcard to list multiple input file names.  And
 ncview derive_min_max_mean_stdev_WINDS.nc &
 ```
 
-# Gen-Vx-Mask Usage
+# Gen-Vx-Mask
 
 The Gen-Vx-Mask tool may be run to speed up the execution time of the other MET tools. Gen-Vx-Mask defines a bitmap masking region for your domain. It takes as input a gridded data file defining your domain and a second argument to define the area of interest (varies by masking type). It writes out a NetCDF file containing a bitmap for that masking region. You can run Gen-Vx-Mask iteratively, passing its output back in as input, to define more complex masking regions.
 
