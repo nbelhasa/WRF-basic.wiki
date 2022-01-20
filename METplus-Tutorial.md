@@ -1257,3 +1257,158 @@ The final configuration file is called metplus_final.conf. This contains all of 
 less ${METPLUS_TUTORIAL_DIR}/output/GridStat/metplus_final.conf
 ```
 
+# ASCII2NC Tool
+The ASCII2NC tool reformats ASCII point observations into the intermediate NetCDF format that Point-Stat and Ensemble-Stat read. ASCII2NC simply reformats the data and does much less filtering of the observations than PB2NC does. ASCII2NC supports a simple 11-column format, described below, the Little-R format often used in data assimilation, SURFace RADiation (SURFRAD) data, Western Wind and Solar Integration Studay (WWSIS) data, and AErosol RObotic NEtwork (Aeronet) data versions 2 and 3 format. MET version 9.0 added support for passing observations to ASCII2NC using a Python script.  Future version of MET may be enhanced to support additional commonly used ASCII point observation formats based on community input.
+
+**MET POINT OBSERVATION FORMAT**
+The MET point observation format consists of one observation value per line. Each input observation line should consist of the following 11 columns of data:
+1. **Message_Type**
+1. **Station_ID**
+1. **Valid_Time** in YYYYMMDD_HHMMSS format
+1. **Lat** in degrees North
+1. **Lon** in degrees East
+1. **Elevation** in meters above sea level
+1. **Variable_Name** for this observation (or GRIB_Code for backward compatibility)
+1. **Level** as the pressure level in hPa or accumulation interval in hours
+1. **Height** in meters above sea level or above ground level
+1. **QC_String** quality control string
+1. **Observation_Value**
+
+It is the user's responsibility to get their ASCII point observations into this format.
+View the usage statement for ASCII2NC by simply typing the following:
+
+```
+ascii2nc
+```
+
+**OUTPUT:** You should see the following:
+
+```
+Usage: ascii2nc
+        ascii_file1 [ascii_file2 ... ascii_filen]
+        netcdf_file
+        [-format ASCII_format]
+        [-config file]
+        [-mask_grid string]
+        [-mask_poly file]
+        [-mask_sid file|list]
+        [-log file]
+        [-v level]
+        [-compress level]
+
+        where   "ascii_file" is the formatted ASCII observation file to be converted to NetCDF format (required).
+                "netcdf_file" indicates the name of the output NetCDF file to be written (required).
+                "-format ASCII_format" may be set to "met_point", "little_r", "surfrad", "wwsis", "aeronet", "aeronetv2", "aeronetv3", "python" (optional).
+                "-config file" uses the specified configuration file to generate summaries of the fields in the ASCII files (optional).
+                "-mask_grid string" is a named grid or a data file defining the grid for filtering the point observations spatially (optional).
+                "-mask_poly file" is a polyline file, the output of gen_vx_mask, or a gridded data file with field information for filtering the point observations spatially (optional).
+                "-mask_sid file|list" is a station ID masking file or a comma-separated list of station ID's for filtering the point observations spatially (optional).
+                   For a list of length greater than one, the first element is stored as the mask name (optional).
+                "-log file" outputs log messages to the specified file (optional).
+                "-v level" overrides the default level of logging (2) (optional).
+                "-compress level" overrides the compression level of NetCDF variable (0) (optional).
+
+        The "met_point" ASCII format consists of 11 columns:
+                Message_Type Station_ID Valid_Time(YYYYMMDD_HHMMSS)
+                Lat(Deg North) Lon(Deg East) Elevation(msl)
+                Var_Name(or GRIB_Code) Level Height(msl or agl)
+                QC_String Observation_Value
+
+                where   "Level" is the pressure level (hPa) or accumulation interval (HH[MMSS]).
+                        "Height" is meters above sea level or above ground level for the observation (msl or agl).
+
+                        Use a value of "-9999" or "NA" to indicate missing data.
+```
+
+Start by making an output directory for ASCII2NC and changing directories:
+
+```
+mkdir -p ${METPLUS_TUTORIAL_DIR}/output/met_output/ascii2nc
+cd ${METPLUS_TUTORIAL_DIR}/output/met_output/ascii2nc
+```
+
+Since ASCII2NC performs a simple reformatting step, typically no configuration file is needed. However, when processing high-frequency (1 or 3-minute) SURFRAD data, a configuration file may be used to define a time window and summary metric for each station. For example, you might compute the average observation value +/- 15 minutes at the top of each hour for each station. In this example, we will not use a configuration file.
+
+The sample ASCII observations in the MET tarball are still identified by GRIB code rather than the newer variable name option.
+
+Dump that file and notice that the GRIB codes in the seventh column could be replaced by corresponding variable names.
+
+For example, 52 corresponds to RH:
+
+```
+cat ${METPLUS_DATA}/met_test/data/sample_obs/ascii/sample_ascii_obs.txt
+```
+
+Run ASCII2NC on the command line using the following command:
+
+```
+ascii2nc \
+${METPLUS_DATA}/met_test/data/sample_obs/ascii/sample_ascii_obs.txt \
+tutorial_ascii.nc \
+-v 2
+```
+
+ASCII2NC should perform this reformatting step very quickly since the sample file only contains data for 5 stations.
+
+When ASCII2NC is finished, you may view the output NetCDF file it wrote using the ncdump utility.
+Run the following command to view the header of the NetCDF output file:
+
+```
+ncdump -h tutorial_ascii.nc
+
+```
+
+The NetCDF header should look nearly identical to the output of the NetCDF output of PB2NC. You can see the list of stations for which we have data by inspecting the hdr_sid_table variable:
+
+```
+ncdump -v hdr_sid_table tutorial_ascii.nc
+```
+Feel free to inspect the contents of the other variables as well.
+This ASCII data only contains observations at a few locations.
+Use the plot_point_obs to plot the locations, increasing the level of verbosity to 3 to see more detail:
+
+```
+plot_point_obs \
+tutorial_ascii.nc \
+tutorial_ascii.ps \
+-data_file ${METPLUS_DATA}/met_test/data/sample_fcst/2007033000/nam.t00z.awip1236.tm00.20070330.grb \
+-v 3
+```
+
+Next, we'll use the NetCDF output of PB2NC and ASCII2NC to perform Grid-to-Point verification using the Point-Stat tool.
+
+# Point-Stat Tool
+The Point-Stat tool provides verification statistics for comparing gridded forecasts to observation points, as opposed to gridded analyses like Grid-Stat. The Point-Stat tool matches gridded forecasts to point observation locations using one or more configurable interpolation methods. The tool then computes a configurable set of verification statistics for these matched pairs. Continuous statistics are computed over the raw matched pair values. Categorical statistics are generally calculated by applying a threshold to the forecast and observation values. Confidence intervals, which represent a measure of uncertainty, are computed for all of the verification statistics.
+
+```
+point_stat
+```
+
+**OUTPUT:** You should see the following:
+
+```
+
+*** Model Evaluation Tools (METV10.0.0) ***
+
+Usage: point_stat
+        fcst_file
+        obs_file
+        config_file
+        [-point_obs file]
+        [-obs_valid_beg time]
+        [-obs_valid_end time]
+        [-outdir path]
+        [-log file]
+        [-v level]
+
+        where   "fcst_file" is a gridded forecast file containing the field(s) to be verified (required).
+                "obs_file" is an observation file in NetCDF format containing the verifying point observations (required).
+                "config_file" is a PointStatConfig file containing the desired configuration settings (required).
+                "-point_obs file" specifies additional NetCDF point observation files to be used (optional).
+                "-obs_valid_beg time" in YYYYMMDD[_HH[MMSS]] sets the beginning of the matching time window (optional).
+                "-obs_valid_end time" in YYYYMMDD[_HH[MMSS]] sets the end of the matching time window (optional).
+                "-outdir path" overrides the default output directory (.) (optional).
+                "-log file" outputs log messages to the specified file (optional).
+                "-v level" overrides the default level of logging (2) (optional).
+
+```
