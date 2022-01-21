@@ -175,12 +175,13 @@ to
 ## Change resolution and run geogrid
 Before running geogrid, make sure that you have your geog_data_path set to the location where you put your geography static data. Once that is set, you can run geogrid.
 
-| Directory | Contains |
+| Parameter | Meaning |
 | ------------- | ------------- |
 | dx & dy | Grid distance (or grid resolution) in the x and y directions. This is given in meters for the Lambert, Polar, and Mercator projections.|
 | ref_lat & ref_lon | Real values specifying the latitude and longitude of a location whose (i,j) location in the simulation is known. |
-
-
+| truelat1 | A real value specifying the first true latitude for the Lambert conformal conic projection, or the true latitude for the polar stereographic projection, or the Mercator projection |
+| truelat2 | A real value specifying the second true latitude for the Lambert conformal conic projection. ​|
+| stand_lon| A real value specifying the longitude that is parallel with the y-axis in conic and azimuthal projections. ​|
 
 
 from:
