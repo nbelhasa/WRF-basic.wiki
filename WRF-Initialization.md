@@ -1,3 +1,5 @@
+# Background information 
+
 Ideal vs. real cases are divided as follows:
 
 **Ideal cases – initialization programs named “ideal.exe”**
@@ -56,15 +58,49 @@ Real-data WRF cases use input data to the “real.exe” program provided by the
 
 The WRF/ directory contains:
 
-| First Header  | Second Header |
+| Directory | Contains |
 | ------------- | ------------- |
-| Makefile  | 	Top-level makefile  |
-| README  | General information about the WRF/ARW core  |
-| ------------- | ------------- |
-| ------------- | ------------- |
-| ------------- | ------------- |
-| ------------- | ------------- |
-| ------------- | ------------- |
-| ------------- | ------------- |
-| ------------- | ------------- |
-| ------------- | ------------- |
+| Makefile  | Top-level makefile |
+| README    | General information about the WRF/ARW core |
+| README.md | Important links and registration information |
+| Registry/ | Directory for WRF Registry files |
+| arch/     | Directory where compile options are gathered |
+| chem/ | WRF chemistry, supported by NOAA/GSD |
+| clean | script to clean created files and executables |
+| compile | script for compiling the WRF code |
+| configure | script to create the configure.wrf file for compiling |
+| doc/ | Information on various functions of the model |
+| dyn_em/ | Directory for ARW dynamics and numerics |
+| dyn_nmm/ | Directory for NMM dynamics and numerics, supported by DTC |
+| external/ | Directory that contains external packages, such as those for IO, time keeping and MPI |
+| frame/ | Directory that contains modules for the WRF framework |
+| hydro | WRF-hydro, supported by NCAR/RAL at https://ral.ucar.edu/projects/wrf_hydro/overview |
+| inc/ | Directory that contains ‘include’ files |
+| main/ | Directory for main routines, such as wrf.F, and all executables after compilation |
+| phys/ | Directory for all physics modules |
+| run/ | Directory where one may run WRF |
+| share/ | Directory that contains mostly modules for the WRF mediation layer and WRF I/O |
+| test/ | Directory that contains test case directories, may be used to run WRF |
+| tools/ | Directory that contains tools for developers |
+| var | WRF Data Assimilation |
+| wrftladj | WRFPLUS |
+
+# Static Geography Data
+
+The WRF modeling system is able to create idealized simulations, though most users are interested in the real-data cases. To initiate a real-data case, the domain's physical location on the globe and the static information for that location must be created. This requires a data set that includes such fields as topography and land use catergories. These data are available from the WRF download page
+
+cd 
+
+
+
+
+
+
+To run the model for a real-data case, cd to the working directory by typing
+
+```
+cd /lus/scratch/$USER/wrf/wps/
+```
+
+
+
