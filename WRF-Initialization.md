@@ -1,0 +1,70 @@
+Ideal vs. real cases are divided as follows:
+
+**Ideal cases – initialization programs named “ideal.exe”**
+
+1. **3d**
+
+*  em_b_wave - baroclinic wave, 100 km 
+*  em_convrad – convective radiation, 1 km
+* em_fire – surface fire, 50 m
+* em_heldsuarez – global case with polar filtering, 625 km
+* em_les – large eddy simulation, 100 m
+* em_quarter_ss - super cell, 2 km
+* em_tropical_cyclone – hurricane, 15 km
+
+2. **2d**
+
+* em_grav2d_x – gravity current, 100 m
+* em_hill2d_x – flow over a hill, 2 km
+* em_seabreeze2d_x – water and land, 2 km, full physics
+* em_squall2d_x – squall line, 250 m
+* em_squall2d_y – transpose of above problem
+
+3. **1d**
+
+* em_scm_xy – single column model, 4 km, full physics
+
+**Real data cases – initialization program named “real.exe”**
+
+* em_real – examples from 4 to 30 km, full physics
+
+***
+
+**Both the real.exe program and ideal.exe programs share a large portion of source code to handle the following duties:**
+
+* read data from the namelist
+* allocate space for the requested domain, with model variables specified at run-time
+* generate initial condition file
+
+
+***
+
+**The real-data case does some additional processing:**
+
+* read meteorological and static input data from the WRF Preprocessing System (WPS)
+* prepare soil fields for use in the model (usually, vertical interpolation to the required levels for the specified land surface scheme)
+* check to verify that soil categories, land use, land mask, soil temperature, sea surface temperature are all consistent with each other
+* multiple input time periods are processed to generate the lateral boundary conditions, which are required unless processing a global forecast
+* 3d boundary data (u, v, potential temperature, vapor mixing ratio, total geopotential) are coupled with total column pressure
+
+
+***
+Real-data WRF cases use input data to the “real.exe” program provided by the WRF Preprocessing System (WPS), which was originally generated from a previously-run external analysis or forecast model (e.g., GFS).
+
+
+***
+
+The WRF/ directory contains:
+
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Makefile  | 	Top-level makefile  |
+| README  | General information about the WRF/ARW core  |
+| ------------- | ------------- |
+| ------------- | ------------- |
+| ------------- | ------------- |
+| ------------- | ------------- |
+| ------------- | ------------- |
+| ------------- | ------------- |
+| ------------- | ------------- |
+| ------------- | ------------- |
