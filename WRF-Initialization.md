@@ -117,7 +117,7 @@ cd DATA/
 ln -sf /lus/work/wrf/datainput/GFS5 inputGFS
 ```
 
-# Running WPS
+# Running geogrid: Define model domains with geogrid
 
 If you want to keep a log of the output use:
 ```
@@ -144,3 +144,43 @@ Three files should be created because we denied a nested domain in namelist.wps.
 * geo_em.d01.nc : Domain 1 geogrid data
 * geo_em.d02.nc : Domain 2 geogrid data
 * geo_em.d03.nc : Domain 3 geogrid data
+
+# Running ungrib: Extracting meteorological fields from GRIB files with ungrib
+
+If you successfully created a geo_em* file for each domain, then you are ready to prepare to run ungrib. Start by linking in the input GFS data:
+
+```
+./link_grib.csh /lus/scratch/nalshamsi/wrf/DATA/inputGFS
+```
+
+Then link to the correct Vtable (GFS, for this case):
+
+```
+ln -sf ungrib/Variable_Tables/Vtable.GFS Vtable
+```
+
+Then run the ungrib executable:
+
+```
+./ungrib.exe
+```
+
+After running ./ungrib.exe you should get this message:
+
+```
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!  Successful completion of ungrib.         !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+``` 
+
+
+You should now have files with the prefix "PFILE" 
+
+# Running metgrid: 
+
+You are now ready to run metgrid: Horizontally interpolating meteorological data with metgrid
+
+```
+./metgrid.exe >& log.metgrid
+```
+You should now have files with the prefix met_em* for each of the time periods for which you are running.
