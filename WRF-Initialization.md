@@ -193,6 +193,88 @@ You should now have files with the prefix met_em* for each of the time periods f
 You are now ready to run WRF. Move into the WRF directory, and then into either the run/
 
 ```
-cd ../WRF/run
+cd ../WRF/test/em_real/
 ```
 
+Before running the "real" program, you need to make all necessary changes to reflect your particular case to the namelist.input file. Once that is complete, you need to copy or link your met_em* files into the working directory:
+
+```
+ln -sf /lus/scratch/nalshamsi/wrf/wps/met_em* .
+```
+
+change the namelist.input: start and end year, month, day, hour 
+
+```
+vi namelist.input
+```
+
+```
+ start_year                          = 2022, 2022, 2022, 2022,
+ start_month                         = 01, 01, 01, 01,
+ start_day                           = 06, 06, 06, 06,
+ start_hour                          = 18, 18, 18, 18,
+ start_minute                        = 00,   00,   00,   00,
+ start_second                        = 00,   00,   00,   00,
+ end_year                            = 2022, 2022, 2022, 2022,
+ end_month                           = 01, 01, 01, 01,
+ end_day                             = 09, 09, 09, 09,
+ end_hour                            = 06, 06, 06, 06,
+ end_minute                          = 00,   00,   00,   00,
+ end_second                          = 00,   00,   00,   00,
+ interval_seconds                    = 10800
+ input_from_file                     = .true.,.true.,.true.,true.,
+ history_interval                    = 60,  60,   60,  60,
+ frames_per_outfile                  = 1, 1, 1, 1,
+ restart                             = .false.,
+ restart_interval                    = 14400,
+ override_restart_timers             = .false.,
+ write_hist_at_0h_rst                = .true.,
+ io_form_history                     = 2
+ io_form_restart                     = 2
+ io_form_input                       = 2
+ io_form_boundary                    = 2
+ debug_level                         = 0
+ /
+
+ &domains
+ time_step                           = 150,
+ time_step_fract_num                 = 0,
+ time_step_fract_den                 = 1,
+ max_dom                             = 3,
+ s_we                      = 1,       1,       1,       1,       1,
+ e_we                      = 480, 640,  640,   586,   169,
+ s_sn                      = 1,       1,       1,       1,       1,
+ e_sn                      = 480, 640,  640,   2101,   166,
+ s_vert                    = 1,       1,       1,       1,       1,
+ e_vert                    = 57,      57,      57,      57,      57,
+ dx                        = 9000,   3000,   1000,  1000,  370.4,
+ dy                        = 9000,   3000,   1000,  1000,  370.4,
+ grid_id                   = 1,       2,       3,       4,       5,
+ parent_id                 = 0,       1,       2,       3,       4,
+ i_parent_start            = 1,    232,   105,   55,    74,
+ j_parent_start            = 1,    135,   186,   83,   152,
+ parent_grid_ratio         = 1,    3,      3,    3,     3,     3,    3,
+ parent_time_step_ratio    = 1,    3,      3,    3,     3,
+ feedback                  = 0,
+ smooth_option             = 0,
+ num_metgrid_levels                  = 22,
+ num_metgrid_soil_levels             = 4,
+
+```
+
+
+
+
+
+
+
+ytfkgvkuytvfkuygv
+
+
+
+
+You can now run the "real" program. The command for running this may vary depending on your system and the number of processors you have available, but it should be something similar to:
+
+```
+mpirun -np 1 ./real.exe
+```
