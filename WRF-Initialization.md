@@ -111,7 +111,7 @@ The National Centers for Environmental Prediction (NCEP) run the Global Forecast
 Go back to your DATA directory and create a soft link to the data available (It is always a good idea to link your files instead of copying them). 
 
 ```
-cd /lus/scratch/nalshamsi/wrf/
+cd /lus/scratch/$USER/wrf/
 mkdir DATA 
 cd DATA/
 ln -sf /lus/work/wrf/datainput/GFS5 inputGFS
@@ -173,8 +173,8 @@ After running ./ungrib.exe you should get this message:
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ``` 
 
-
 You should now have files with the prefix "FILE" 
+
 
 # Running metgrid: Horizontally interpolating meteorological data with metgrid
 
@@ -183,4 +183,10 @@ You are now ready to run metgrid:
 ```
 ./metgrid.exe >& log.metgrid
 ```
+
 You should now have files with the prefix met_em* for each of the time periods for which you are running.
+
+
+
+# Running WRF
+
