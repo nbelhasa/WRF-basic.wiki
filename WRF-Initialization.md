@@ -121,14 +121,14 @@ ln -sf /lus/work/wrf/datainput/GFS5 inputGFS
 
 If you want to keep a log of the output use:
 ```
-cd /lus/scratch/nalshamsi/wrf/wps/
+cd /lus/scratch/$USER/wrf/wps/
 ./geogrid.exe >& log.geogrid
 ```
 
 or if you would like to see the output on the screen: 
 
 ```
-cd /lus/scratch/nalshamsi/wrf/wps/
+cd /lus/scratch/$USER/wrf/wps/
 ./geogrid.exe
 ```
 
@@ -150,7 +150,7 @@ Three files should be created because we denied a nested domain in namelist.wps.
 If you successfully created a geo_em* file for each domain, then you are ready to prepare to run ungrib. Start by linking in the input GFS data:
 
 ```
-./link_grib.csh /lus/scratch/nalshamsi/wrf/DATA/inputGFS
+./link_grib.csh /lus/scratch/$USER/wrf/DATA/inputGFS
 ```
 
 Then link to the correct Vtable (GFS, for this case):
@@ -189,4 +189,10 @@ You should now have files with the prefix met_em* for each of the time periods f
 
 
 # Running WRF
+
+You are now ready to run WRF. Move into the WRF directory, and then into either the run/
+
+```
+cd ../WRF/run
+```
 
