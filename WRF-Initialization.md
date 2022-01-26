@@ -176,9 +176,9 @@ After running ./ungrib.exe you should get this message:
 
 You should now have files with the prefix "PFILE" 
 
-# Running metgrid: 
+# Running metgrid: Horizontally interpolating meteorological data with metgrid
 
-You are now ready to run metgrid: Horizontally interpolating meteorological data with metgrid
+You are now ready to run metgrid: 
 
 ```
 ./metgrid.exe >& log.metgrid
