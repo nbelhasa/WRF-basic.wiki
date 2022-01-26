@@ -119,7 +119,28 @@ ln -sf /lus/work/wrf/datainput/GFS5 inputGFS
 
 # Running WPS
 
+If you want to keep a log of the output use:
 ```
 cd /lus/scratch/nalshamsi/wrf/wps/
 ./geogrid.exe >& log.geogrid
 ```
+
+or if you would like to see the output on the screen: 
+
+```
+cd /lus/scratch/nalshamsi/wrf/wps/
+./geogrid.exe
+```
+
+After running ./geogrid.exe you should get this message:
+
+```
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Successful completion of geogrid. !
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+``` 
+
+Three files should be created because we denied a nested domain in namelist.wps. nc files are produced because the option in i0_form_geogrid is 2 (netCDF). The metgrid program will expect netCDF format, so unless you have modified your code to allow other types, leave this at '2.': 
+* geo_em.d01.nc : Domain 1 geogrid data
+* geo_em.d02.nc : Domain 2 geogrid data
+* geo_em.d03.nc : Domain 3 geogrid data
