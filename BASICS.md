@@ -64,3 +64,16 @@ _**NOTE: NEVER USE chmod 777 YOU WILL RUIN EVERYTHING **_
 
 Use this website for reference https://chmodcommand.com/
 
+# Unzip 
+
+to unzip file.gz
+
+```
+gzip -d file.gz
+```
+
+to unzip file.TAR
+
+```
+tar -xvf file.TAR
+```
