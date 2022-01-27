@@ -25,8 +25,7 @@ module load ncview
 module load cray-netcdf
 module load cray-hdf5
 source /lus/home/$USER/METplus-tutorial/METplus-4.0.0_TutorialSetup.sh
-chmod go+rx /lus/home/$USER
-chmod go+rx /lus/scratch/$USER
+umask 022
 
 ```
 
