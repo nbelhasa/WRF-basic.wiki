@@ -77,3 +77,12 @@ to unzip file.TAR
 ```
 tar -xvf file.TAR
 ```
+
+# Create log file 
+
+Logging is important because log files show whether resources are performing properly and optimally. Log files can show important information such as the need for upgrades or areas for improvements in performance.
+If you normally execute the command as `./something` and you want the output to be in `OUTPUT.log` use:
+
+```
+./SOMETHING &> OUTPUT.log
+```
