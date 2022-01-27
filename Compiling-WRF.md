@@ -36,22 +36,23 @@ vi compile_wrf.sh
 
 A few alterations have been made [HERE](https://github.com/nbelhasa/WRF-basic/blob/main/compile_wrf.sh) or refer to the lines bellow: 
 ```
-./clean -a
+#./clean -a
 
-rm -rf compile_real.log
+#rm -rf compile_real.log
 ./configure
 #./configure << EOF
-$conf
-1
+#$conf
+#1
 #EOF
 ./compile em_real &> compile_real.log
-#./compile em_real
+./compile em_real
 ```
 
 After you're done use the command below to execute the script: 
+(mpirun -np 10 *) this means that 10 processors are going to be used to complete this task in a shorter amount of time 
 
 ```
-./compile_wrf.sh
+mpirun -np 10 ./compile_wrf.sh
 ```
 you will be prompted to choose an option. For now, choose `46` then you will be prompted to choose `1`. To skip this step you can remove the hash sign (#) in line 40 and 41
 
