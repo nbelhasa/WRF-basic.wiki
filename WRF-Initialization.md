@@ -129,7 +129,7 @@ or if you would like to see the output on the screen:
 
 ```
 cd /lus/scratch/$USER/wrf/wps/
-./geogrid.exe
+mpirun -np 10 ./geogrid.exe
 ```
 
 After running ./geogrid.exe you should get this message:
@@ -162,7 +162,7 @@ ln -sf ungrib/Variable_Tables/Vtable.GFS Vtable
 Then run the ungrib executable:
 
 ```
-./ungrib.exe
+mpirun -np 10 ./ungrib.exe
 ```
 
 After running ./ungrib.exe you should get this message:
@@ -181,7 +181,7 @@ You should now have files with the prefix "FILE"
 You are now ready to run metgrid: 
 
 ```
-./metgrid.exe >& log.metgrid
+mpirun -np 10 ./metgrid.exe >& log.metgrid
 ```
 
 You should now have files with the prefix met_em* for each of the time periods for which you are running.
@@ -193,7 +193,7 @@ You should now have files with the prefix met_em* for each of the time periods f
 You are now ready to run WRF. Move into the WRF directory, and then into either the run/
 
 ```
-cd ../WRF/test/em_real/
+cd /lus/scratch/nalshamsi/wrf/wrfbase/run
 ```
 
 Before running the "real" program, you need to make all necessary changes to reflect your particular case to the namelist.input file. Once that is complete, you need to copy or link your met_em* files into the working directory:
