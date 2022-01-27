@@ -247,8 +247,8 @@ vi namelist.input
  e_sn                      = 480, 640,  640,   2101,   166,
  s_vert                    = 1,       1,       1,       1,       1,
  e_vert                    = 57,      57,      57,      57,      57,
- dx                        = 9000,   3000,   1000,  1000,  370.4,
- dy                        = 9000,   3000,   1000,  1000,  370.4,
+ dx                        = 27000,
+ dy                        = 27000,
  grid_id                   = 1,       2,       3,       4,       5,
  parent_id                 = 0,       1,       2,       3,       4,
  i_parent_start            = 1,    232,   105,   55,    74,
@@ -262,19 +262,19 @@ vi namelist.input
 
 ```
 
-
-
-
-
-
-
-ytfkgvkuytvfkuygv
-
-
-
-
 You can now run the "real" program. The command for running this may vary depending on your system and the number of processors you have available, but it should be something similar to:
 
 ```
-mpirun -np 1 ./real.exe
+mpirun -np 10 ./real.exe
+```
+
+Check the end of your "rsl" files to make sure the run was successful:
+tail rsl.error.0000
+
+If you see a "SUCCESS" in there, and you see a wrfbdy_d01 file, and wrfinput_d0* files for each of your domains, then the run was successful.
+
+To run WRF, type something similar to:
+
+```
+mpirun -np 10 ./real.exe
 ```
