@@ -4,6 +4,8 @@ To compile go to scratch:
 cd /lus/scratch/$USER
 mkdir wrf
 cd wrf
+mkdir code
+cd code
 ```
 
 Copy zipped file:
