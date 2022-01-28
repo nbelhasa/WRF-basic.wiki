@@ -48,7 +48,7 @@ go to compile.sh and uncomment the lines bellow:
 ```
 Save and execute:
 ```
-mpirun -np 10 ./compile.sh
+./compile.sh
 ```
 if you're prompted, enter the number `34`
 
