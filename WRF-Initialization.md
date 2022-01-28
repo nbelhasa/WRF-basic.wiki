@@ -261,6 +261,21 @@ vi namelist.input
  num_metgrid_soil_levels             = 4,
 
 ```
+
+change the `num_metgrid_levels` from:
+
+```
+ num_metgrid_levels                  = 22,
+```
+
+to the line bellow to match metgrid levels produced earlier
+
+```
+ num_metgrid_levels                  = 34,
+
+```
+
+
 running real.exe requires the script real.pbs and wrf2.pbs. To obtain the scripts: 
 
 ```
@@ -275,41 +290,16 @@ You can now run the "real" program. The command for running this may vary depend
 qsub real.pbs
 ```
 
-Check the file `tail rsl.error.0000` if wrfbdy_d01 & wrfinput_d0* is not produced:
+to check the status:
+
+```
+qstat -a
+```
+
+Check the file `tail rsl.error.0000` if wrfbdy_d01 & wrfinput_d0* are not produced:
 
 ```
 vi rsl.error.0000
-```
-
-You might see these lines: 
-
-```
- input_wrf.F: SIZE MISMATCH:  namelist num_metgrid_levels           =  22
- input_wrf.F: SIZE MISMATCH:  input file BOTTOM-TOP_GRID_DIMENSION  =  34
-```
-this means that you need to change the `num_metgrid_levels` in `namelist.input`
-
-``` 
-vi namelist.input 
-```
-
-and change the line from:
-
-```
- num_metgrid_levels                  = 22,
-```
-
-to the line bellow to match metgrid levels produced earlier
-
-```
- num_metgrid_levels                  = 34,
-
-```
-
-now you can re-run the executable:
-
-```
-qsub real.pbs
 ```
 
 If you see a "SUCCESS" in there, and you see a wrfbdy_d01 file, and wrfinput_d0* files for each of your domains, then the run was successful.
@@ -320,22 +310,37 @@ To run WRF, type something similar to:
 qsub wrf2.pbs
 ```
 
-check your rsl.out.* file. If it is empty then check `rsl.error.0000`. In this case you will see the following line: 
+check your rsl.out.* file. If it is empty then check `rsl.error.0000`. 
+If this is successful, wrfout_d0* netCDF files are created in your directory.
 
 ```
-taskid: 0 hostname: uan01
-Quilting with   1 groups of   0 I/O tasks.
- Ntasks in X  1 , ntasks in Y  1
-Domain # 1: dx = 27000.000 m
-Domain # 2: dx =  9000.000 m
-Domain # 3: dx =  3000.000 m
-WRF V4.2.2 MODEL
- *************************************
- Parent domain
- ids,ide,jds,jde  1,  480,  1,  480
- ims,ime,jms,jme  -4,  485,  -4,  485
- ips,ipe,jps,jpe  1,  480,  1,  480
- *************************************
-DYNAMICS OPTION: Eulerian Mass Coordinate
+ls -rtl wrfout_d0*
+```
+OUTPUT: A file is created for each timestep. If you chose to produce a 24-hour forecast for one domain then you will obtain 24 `wrfout_d01_*` files. 
+
+| Timestep | # of domains | # of files| prefex |
+| ------------- | ------------- | ------------- | ------------- |
+| 24  | 1 | 24 | (24) wrfout_d01_* |
+| 24  | 2 | 48 | (24) wrfout_d01_* & (24) wrfout_d02_* |
+| 24  | 3 | 72 | (24) wrfout_d01_* & (24) wrfout_d02_* & (24) wrfout_d03_*|
+
+
+```
+-rw-r--r-- 1 nalshamsi nalshamsi 2405761996 Jan 28 06:07 wrfout_d01_2022-01-06_18:00:00
+-rw-r--r-- 1 nalshamsi nalshamsi 4281218636 Jan 28 06:07 wrfout_d02_2022-01-06_18:00:00
+-rw-r--r-- 1 nalshamsi nalshamsi 4281218500 Jan 28 06:08 wrfout_d03_2022-01-06_18:00:00
+-rw-r--r-- 1 nalshamsi nalshamsi 2405761996 Jan 28 06:09 wrfout_d01_2022-01-06_19:00:00
+-rw-r--r-- 1 nalshamsi nalshamsi 4281218636 Jan 28 06:10 wrfout_d02_2022-01-06_19:00:00
+-rw-r--r-- 1 nalshamsi nalshamsi 4281218636 Jan 28 06:10 wrfout_d03_2022-01-06_19:00:00
+-rw-r--r-- 1 nalshamsi nalshamsi 2405761860 Jan 28 06:11 wrfout_d01_2022-01-06_20:00:00
+-rw-r--r-- 1 nalshamsi nalshamsi 4281218636 Jan 28 06:11 wrfout_d02_2022-01-06_20:00:00
+-rw-r--r-- 1 nalshamsi nalshamsi 4281218636 Jan 28 06:12 wrfout_d03_2022-01-06_20:00:00
+-rw-r--r-- 1 nalshamsi nalshamsi 2405761996 Jan 28 06:13 wrfout_d01_2022-01-06_21:00:00
+-rw-r--r-- 1 nalshamsi nalshamsi 4281218636 Jan 28 06:13 wrfout_d02_2022-01-06_21:00:00
 ```
 
+To view file `wrfout_d01_2022-01-06_18:00:00` execute the following command: 
+
+```
+ncview wrfout_d01_2022-01-06_18:00:00
+```
