@@ -1,7 +1,7 @@
 To compile go to scratch:
 
 ```
-cd /lus/scratch/$USER
+cd /lus/home/$USER
 mkdir wrf
 cd wrf
 mkdir code
@@ -12,6 +12,7 @@ Copy zipped file:
 
 ```
 cp /lus/home/chengw/wrf/ft/RALV4.2.2R0_with_WRFCHEM_opt46.tar /lus/home/$USER/wrf/code/
+cd /lus/scratch/$USER
 cp /lus/home/chengw/wrf/ft/RALV4.2.2R0_with_WRFCHEM_opt46.tar .
 ```
 
