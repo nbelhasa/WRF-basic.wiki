@@ -268,13 +268,67 @@ You can now run the "real" program. The command for running this may vary depend
 mpirun -np 10 ./real.exe
 ```
 
-Check the end of your "rsl" files to make sure the run was successful:
-tail rsl.error.0000
+Check the file `tail rsl.error.0000` if wrfbdy_d01 & wrfinput_d0* is not produced:
+
+```
+vi tail rsl.error.0000
+```
+
+You might see these lines: 
+
+```
+ input_wrf.F: SIZE MISMATCH:  namelist num_metgrid_levels           =  22
+ input_wrf.F: SIZE MISMATCH:  input file BOTTOM-TOP_GRID_DIMENSION  =  34
+```
+this means that you need to change the `num_metgrid_levels` in `namelist.input`
+
+``` 
+vi namelist.input 
+```
+
+and change the line from:
+
+```
+ num_metgrid_levels                  = 22,
+```
+
+to the line bellow to match metgrid levels produced earlier
+
+```
+ num_metgrid_levels                  = 34,
+
+```
+
+now you can re-run the executable:
+
+```
+mpirun -np 10 ./real.exe
+```
 
 If you see a "SUCCESS" in there, and you see a wrfbdy_d01 file, and wrfinput_d0* files for each of your domains, then the run was successful.
 
 To run WRF, type something similar to:
 
 ```
-mpirun -np 10 ./real.exe
+mpirun -np 10 ./wrf.exe
 ```
+
+check your rsl.out.* file. If it is empty then check `rsl.error.0000`. In this case you will see the following line: 
+
+```
+taskid: 0 hostname: uan01
+Quilting with   1 groups of   0 I/O tasks.
+ Ntasks in X  1 , ntasks in Y  1
+Domain # 1: dx = 27000.000 m
+Domain # 2: dx =  9000.000 m
+Domain # 3: dx =  3000.000 m
+WRF V4.2.2 MODEL
+ *************************************
+ Parent domain
+ ids,ide,jds,jde  1,  480,  1,  480
+ ims,ime,jms,jme  -4,  485,  -4,  485
+ ips,ipe,jps,jpe  1,  480,  1,  480
+ *************************************
+DYNAMICS OPTION: Eulerian Mass Coordinate
+```
+
