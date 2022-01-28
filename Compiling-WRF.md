@@ -55,7 +55,7 @@ After you're done use the command below to execute the script:
 (mpirun -np 10 *) this means that 10 processors are going to be used to complete this task in a shorter amount of time 
 
 ```
-mpirun -np 10 ./compile_wrf.sh
+./compile_wrf.sh
 ```
 you will be prompted to choose an option. For now, choose `46` then you will be prompted to choose `1`. To skip this step you can remove the hash sign (#) in line 40 and 41
 
