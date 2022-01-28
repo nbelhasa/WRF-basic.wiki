@@ -261,17 +261,24 @@ vi namelist.input
  num_metgrid_soil_levels             = 4,
 
 ```
+running real.exe requires the script real.pbs and wrf2.pbs. To obtain the scripts: 
+
+```
+cp /lus/home/nalshamsi/wrf/code/*pbs /lus/home/$USER/wrf/code/
+cp /lus/home/$USER/wrf/code/*pbs .
+
+```
 
 You can now run the "real" program. The command for running this may vary depending on your system and the number of processors you have available, but it should be something similar to:
 
 ```
-mpirun -np 10 ./real.exe
+qsub real.pbs
 ```
 
 Check the file `tail rsl.error.0000` if wrfbdy_d01 & wrfinput_d0* is not produced:
 
 ```
-vi tail rsl.error.0000
+vi rsl.error.0000
 ```
 
 You might see these lines: 
@@ -302,7 +309,7 @@ to the line bellow to match metgrid levels produced earlier
 now you can re-run the executable:
 
 ```
-mpirun -np 10 ./real.exe
+qsub real.pbs
 ```
 
 If you see a "SUCCESS" in there, and you see a wrfbdy_d01 file, and wrfinput_d0* files for each of your domains, then the run was successful.
@@ -310,7 +317,7 @@ If you see a "SUCCESS" in there, and you see a wrfbdy_d01 file, and wrfinput_d0*
 To run WRF, type something similar to:
 
 ```
-mpirun -np 10 ./wrf.exe
+qsub wrf2.pbs
 ```
 
 check your rsl.out.* file. If it is empty then check `rsl.error.0000`. In this case you will see the following line: 
