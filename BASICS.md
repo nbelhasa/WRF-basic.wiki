@@ -86,3 +86,20 @@ If you normally execute the command as `./something` and you want the output to 
 ```
 ./SOMETHING &> OUTPUT.log
 ```
+
+# View netCDF files
+
+To view maps
+
+```
+ncview example.nc
+```
+Ncview is a visual browser for netCDF format files. Typically you would use ncview to get a quick and easy, push-button look at your netCDF files. You can view simple movies of the data, view along various dimensions, take a look at the actual data values, change color maps, invert the data, etc. 
+
+To view headers
+
+```
+ncdump -h example.nc
+```
+
+The ncdump command-line utility converts netCDF data to human-readable form. [-h] is used to provide header information only, no data.
