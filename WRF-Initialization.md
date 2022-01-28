@@ -129,7 +129,7 @@ or if you would like to see the output on the screen:
 
 ```
 cd /lus/scratch/$USER/wrf/wps/
-mpirun -np 10 ./geogrid.exe
+./geogrid.exe
 ```
 
 After running ./geogrid.exe you should get this message:
@@ -162,7 +162,7 @@ ln -sf ungrib/Variable_Tables/Vtable.GFS Vtable
 Then run the ungrib executable:
 
 ```
-mpirun -np 10 ./ungrib.exe
+./ungrib.exe
 ```
 
 After running ./ungrib.exe you should get this message:
@@ -181,7 +181,7 @@ You should now have files with the prefix "FILE"
 You are now ready to run metgrid: 
 
 ```
-mpirun -np 10 ./metgrid.exe >& log.metgrid
+./metgrid.exe >& log.metgrid
 ```
 
 You should now have files with the prefix met_em* for each of the time periods for which you are running.
