@@ -16,7 +16,7 @@ When logging in you should be automatically in `/lus/home/$USER`. To set up the 
 ```
 vi .bashrc
 ```
-Add the following lines to the script: 
+Make sure you have those lines in your script 
 
 ```
 module load miniconda3 
@@ -25,9 +25,14 @@ module load ncview
 module load cray-netcdf
 module load cray-hdf5
 source /lus/home/$USER/METplus-tutorial/METplus-4.0.0_TutorialSetup.sh
-umask 022
 
 ```
+Include this line at the top of your script (all future directories created will be readable for others)
+
+```
+umask 022
+```
+
 
 After saving the changes execute the file by using: 
 
@@ -42,27 +47,29 @@ To enable others to view and copy files from your home directory:
 
 
 ```
-cd /lus/home/
+cd /lus/home/$USER
 ```
 
 ```
-chmod 755 $USER
+chmod go+rx -R *
 ```
 
 To enable others to view and copy files from your scratch directory: 
 
 
 ```
-cd /lus/scratch/
+cd /lus/scratch/$USER
 ```
 
 ```
-chmod 755 $USER
+chmod go+rx -R *
+
 ```
 
 _**NOTE: NEVER USE chmod 777 YOU WILL RUIN EVERYTHING **_
 
 Use this website for reference https://chmodcommand.com/
+
 
 # Unzip 
 
