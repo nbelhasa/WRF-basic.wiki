@@ -4,7 +4,7 @@
 * [Unzip .tar .gz](https://github.com/nbelhasa/WRF-basic/wiki/BASICS#unzip)
 * [Create log file](https://github.com/nbelhasa/WRF-basic/wiki/BASICS#create-log-file)
 * [View netCDF files](https://github.com/nbelhasa/WRF-basic/wiki/BASICS#view-netcdf-files)
-
+* [Search from text files in directory](https://github.com/nbelhasa/WRF-basic/wiki/BASICS#search-from-text-files-in-directory)
 
 **WRF**
 
