@@ -110,3 +110,11 @@ ncdump -h example.nc
 ```
 
 The ncdump command-line utility converts netCDF data to human-readable form. [-h] is used to provide header information only, no data.
+
+# Search from text files in directory
+
+If you want to look for the word `example` in all of the text files: 
+
+```
+grep -insr "example" *
+```
