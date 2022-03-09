@@ -21,6 +21,17 @@ Edit namelist and run ungrid
 ```
 ./link_grib.csh /lus/ftp/gfs/wrf/wrfda/CASE/DATA/gfs/fnl_2021071*
 cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.wps namelist.wps
+vi namelist.wps
+```
+Change the lines to: 
+
+```
+ start_date = '2021-07-17_00:00:00','2021-07-17_00:00:00','2021-07-17_00:00:00',
+ end_date   = '2021-07-17_18:00:00','2021-07-17_18:00:00','2021-07-17_18:00:00',
+
+```
+continue to ungrib
+```
 ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/wps/Variable_Tables/Vtable.GFS Vtable
 ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/executables/ungrib.exe .
 ./ungrib.exe
