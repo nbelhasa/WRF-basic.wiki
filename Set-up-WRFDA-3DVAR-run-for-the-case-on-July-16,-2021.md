@@ -103,10 +103,59 @@ Run OBSPROC
 
 ```
 cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.obsproc namelist.obsproc
+```
+
+change the namelist 
+
+```
+&record2
+ time_window_min  = '2021-07-16_22:30:00',
+ time_analysis    = '2021-07-17_00:00:00',
+ time_window_max  = '2021-07-17_01:30:00',
+/
+
+```
+
+then:
+```
 cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/obserr.txt .
 ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/DATA/gts/obs.2021071700.clean ob.littler
 ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/executables/obsproc.exe .
 ./obsproc.exe >& obsproc.out
 ```
 
-You will find: `obs_gts_2021-07-16_00:00:00.3DVAR` in the output
+You will find: `obs_gts_2021-07-17_00:00:00.3DVAR` in the output
+
+Run WRFDA 3DVAR for domain 1
+```
+cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/LANDUSE.TBL .
+cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.input_d1 namelist.input
+vi namelist.input
+```
+
+change the following: 
+```
+&wrfvar18
+analysis_date="2021-07-17_00:00:00.0000",
+......
+&wrfvar21
+time_window_min="2021-07-16_22:30:00.0000",
+/
+&wrfvar22
+time_window_max="2021-07-17_01:30:00.0000",
+/
+```
+
+then
+
+```
+ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/BE/be.dat_d1_7-9 be.dat
+ln -sf obs_gts_2021-07-17_00:00:00.3DVAR ob.ascii
+ln -sf $WORK_DIR/2021071606/WRF_REAL/wrfinput_d01 fg
+ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/executables/da_wrfvar.exe .
+cp /lus/ftp/gfs/wrf/wrfda/CASE/pbs/3dvar.pbs .
+qsub 3dvar.pbs
+mv wrfvar_output wrfvar_output_d01
+```
+
+
