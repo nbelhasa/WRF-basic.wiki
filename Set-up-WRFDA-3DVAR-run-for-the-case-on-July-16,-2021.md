@@ -23,5 +23,7 @@ Edit namelist and run ungrid
 cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.wps namelist.wps
 ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/wps/Variable_Tables/Vtable.GFS Vtable
 ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/executables/ungrib.exe .
-
+./ungrib.exe
 ```
+
+Run metgrid
