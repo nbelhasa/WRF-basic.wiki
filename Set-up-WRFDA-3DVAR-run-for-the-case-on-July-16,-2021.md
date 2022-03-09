@@ -37,17 +37,76 @@ ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/executables/ungrib.exe .
 ./ungrib.exe
 ```
 
-ERROR HERE: 
-
-```
-lib-4051 : UNRECOVERABLE library error
-  The file must not exist prior to OPEN if STATUS is 'NEW'.
-
-Encountered during an OPEN of unit 11
-Fortran unit 11 is not connected
-Aborted (core dumped)
-```
-
-
-
 Run metgrid
+
+```
+cp -r /lus/ftp/gfs/wrf/wrfda/CASE/wps/metgrid metgrid
+ln –sf /lus/ftp/gfs/wrf/wrfda/CASE/executables/metgrid.exe .
+cp /lus/ftp/gfs/wrf/wrfda/CASE/pbs/metgrid.pbs .
+qsub metgrid.pbs
+```
+# Run WRF REAL to produce wrfinput and wrfbdy
+
+Create a working directory
+
+```
+mkdir $WORK_DIR/2021071606/WRF_REAL
+cd $WORK_DIR/2021071606/WRF_REAL
+ln -sf $WORK_DIR/2021071606/WRF_WPS/met_em.d0* .
+cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/gribmap.txt .
+
+```
+
+Edit namelist 
+
+```
+cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.input_wrf namelist.input
+vi namelist.input
+```
+
+Change the lines to: 
+
+```
+ start_year                          = 2021, 2021, 2021,
+ start_month                         = 07, 07, 07,
+ start_day                           = 17, 17, 17,
+ start_hour                          = 00, 00, 00,
+ start_minute                        = 00,   00,   00,
+ start_second                        = 00,   00,   00,
+ end_year                            = 2021, 2021, 2021,
+ end_month                           = 07, 07, 07,
+ end_day                             = 17, 17, 17,
+ end_hour                            = 18, 18, 18,
+ end_minute                          = 00,   00,   00,
+ end_second                          = 00,   00,   00,
+```
+
+Run real: 
+
+```
+ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/executables/real.exe .
+cp /lus/ftp/gfs/wrf/wrfda/CASE/pbs/wrf2.pbs .
+qsub wrf2.pbs 
+
+```
+
+# Run WRFDA 3dvar with conventional observation data
+
+Create a working directory
+
+```
+mkdir $WORK_DIR/2021071606/WRF_3DVAR
+cd $WORK_DIR/2021071606/WRF_3DVAR
+```
+
+Run OBSPROC
+
+```
+cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.obsproc namelist.obsproc
+cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/obserr.txt .
+ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/DATA/gts/obs.2021071700.clean ob.littler
+ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/executables/obsproc.exe .
+./obsproc.exe >& obsproc.out
+```
+
+You will find: `obs_gts_2021-07-16_00:00:00.3DVAR` in the output
