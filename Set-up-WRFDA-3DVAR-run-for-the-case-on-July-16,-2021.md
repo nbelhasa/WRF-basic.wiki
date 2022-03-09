@@ -19,7 +19,7 @@ cp -rf /lus/ftp/gfs/wrf/wrfda/CASE/wps/link_grib.csh .
 Edit namelist and run ungrid
 
 ```
-./link_grib.csh /lus/ftp/gfs/wrf/wrfda/CASE/DATA/gfs/fnl_2021071*
+./link_grib.csh /lus/ftp/gfs/wrf/wrfda/CASE/DATA/gfs/fnl_20210717*
 cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.wps namelist.wps
 vi namelist.wps
 ```
