@@ -1,0 +1,27 @@
+# Create a working directory and set up analysis time at 2021071606
+
+```
+mkdir $WORK_DIR/2021071606
+cd $WORK_DIR/2021071606
+```
+# Run WPS (ungird and metgrid) to produce met_em.d0*
+
+Create a working directory
+
+```
+mkdir $WORK_DIR/2021071606/WRF_WPS
+cd $WORK_DIR/2021071606/WRF_WPS
+ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/wps/geo_em.d0* .
+cp -rf /lus/ftp/gfs/wrf/wrfda/CASE/wps/link_grib.csh .
+
+```
+
+Edit namelist and run ungrid
+
+```
+./link_grib.csh /lus/ftp/gfs/wrf/wrfda/CASE/DATA/gfs/fnl_2021071*
+cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.wps namelist.wps
+ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/wps/Variable_Tables/Vtable.GFS Vtable
+ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/executables/ungrib.exe .
+
+```
