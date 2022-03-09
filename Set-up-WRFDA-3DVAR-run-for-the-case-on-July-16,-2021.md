@@ -26,4 +26,17 @@ ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/executables/ungrib.exe .
 ./ungrib.exe
 ```
 
+ERROR HERE: 
+
+```
+lib-4051 : UNRECOVERABLE library error
+  The file must not exist prior to OPEN if STATUS is 'NEW'.
+
+Encountered during an OPEN of unit 11
+Fortran unit 11 is not connected
+Aborted (core dumped)
+```
+
+
+
 Run metgrid
