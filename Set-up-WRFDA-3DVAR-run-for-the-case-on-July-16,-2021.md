@@ -144,6 +144,18 @@ time_window_min="2021-07-16_22:30:00.0000",
 &wrfvar22
 time_window_max="2021-07-17_01:30:00.0000",
 /
+/
+&time_control
+start_year=2021, 2021,
+start_month=07, 07,
+start_day=17, 17,
+start_hour=00, 00,
+end_year=2021, 2021,
+end_month=07, 07,
+end_day=17, 17,
+end_hour=18, 18,
+/
+
 ```
 
 then
@@ -158,4 +170,81 @@ qsub 3dvar.pbs
 mv wrfvar_output wrfvar_output_d01
 ```
 
+# Run WRFDA 3DVAR for domain 2
 
+```
+cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.input_d2 namelist.input
+vi namelist.input
+```
+
+change the following: 
+```
+&wrfvar18
+analysis_date="2021-07-17_00:00:00.0000",
+......
+&wrfvar21
+time_window_min="2021-07-16_22:30:00.0000",
+/
+&wrfvar22
+time_window_max="2021-07-17_01:30:00.0000",
+/
+&time_control
+start_year=2021, 2021,
+start_month=07, 07,
+start_day=17, 17,
+start_hour=00, 00,
+end_year=2021, 2021,
+end_month=07, 07,
+end_day=17, 17,
+end_hour=18, 18,
+```
+
+then: 
+
+```
+ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/BE/be.dat_d2_7-9 be.dat
+ln -sf $WORK_DIR/2021071606/WRF_REAL/wrfinput_d02 fg
+qsub 3dvar.pbs
+mv wrfvar_output wrfvar_output_d02
+
+```
+
+Run WRFDA 3DVAR for domain 3
+
+```
+cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.input_d3 namelist.input
+vi namelist.input
+
+```
+
+change the following: 
+
+```
+&wrfvar18
+analysis_date="2021-07-17_00:00:00.0000",
+......
+&wrfvar21
+time_window_min="2021-07-16_22:30:00.0000",
+/
+&wrfvar22
+time_window_max="2021-07-17_01:30:00.0000",
+/
+&time_control
+start_year=2021, 2021,
+start_month=07, 07,
+start_day=17, 17,
+start_hour=00, 00,
+end_year=2021, 2021,
+end_month=07, 07,
+end_day=17, 17,
+end_hour=18, 18,
+```
+
+then: 
+
+```
+ln -sf /lus/ftp/gfs/wrf/wrfda/CASE/BE/be.dat_d3_7-9 be.dat
+ln -sf $WORK_DIR/2021071606/WRF_REAL/wrfinput_d03 fg
+qsub 3dvar.pbs
+mv wrfvar_output wrfvar_output_d03
+```
