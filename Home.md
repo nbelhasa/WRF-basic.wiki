@@ -17,6 +17,6 @@
 
 **METPLUS**
 
-DO THIS ONCE: [Pre: METplus Setup](https://github.com/nbelhasa/WRF-basic/wiki/METplus-Tutorial#metplus-setup)
+DO THIS ONCE: [Pre: METplus Setup](https://github.com/nbelhasa/WRF-basic/wiki/METplus-Tutorial-*USELESS*#metplus-setup)
 
 
