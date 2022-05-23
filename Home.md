@@ -12,7 +12,7 @@
 * Step 2: [Compiling WPS](https://github.com/nbelhasa/WRF-basic/wiki/Compiling-WPS)
 * Step 3: [WRF Initialization](https://github.com/nbelhasa/WRF-basic/wiki/WRF-Initialization)
 * WRF Data Assimilation 
-  * [Cold Start](https://github.com/nbelhasa/WRF-basic/wiki/COLD-START:-Run-WRFDA-with-3-Hour-Cycle-at-2021071600Z-for-the-case-on-July-16,-2021) - Theory can be found [Here](https://github.com/nbelhasa/WRF-basic/blob/main/WRFDA.pdf)
+  * [Cold Start](https://github.com/nbelhasa/WRF-basic/wiki/COLD-START:-Run-WRFDA-with-3-Hour-Cycle-at-2021071600Z-for-the-case-on-July-16,-2021) - Theory can be downloaded [Here](https://github.com/nbelhasa/WRF-basic/blob/main/WRFDA.pdf)
 
 
 **METPLUS**
