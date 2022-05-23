@@ -13,7 +13,8 @@
 * Step 3: [WRF Initialization](https://github.com/nbelhasa/WRF-basic/wiki/WRF-Initialization)
 * WRF Data Assimilation 
   * [Cold Start](https://github.com/nbelhasa/WRF-basic/wiki/COLD-START:-Run-WRFDA-with-3-Hour-Cycle-at-2021071600Z-for-the-case-on-July-16,-2021) - Theory can be downloaded [Here](https://github.com/nbelhasa/WRF-basic/blob/main/WRFDA.pdf)
-
+* WRF Hydro
+  * [Training Session 1](https://sites.google.com/view/wrf-hydro-training/home)
 
 **METPLUS**
 
