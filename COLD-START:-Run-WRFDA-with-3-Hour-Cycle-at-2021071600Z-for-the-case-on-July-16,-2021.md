@@ -1,3 +1,5 @@
+Summary of the concept [HERE](https://github.com/nbelhasa/WRF-basic/blob/main/WRFDA.pdf)
+
 # Create a working directory and set up analysis time at 2021071600
 ```
 cd /lus/scratch/$USER/wrf/
