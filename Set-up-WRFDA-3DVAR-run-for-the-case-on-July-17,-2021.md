@@ -209,7 +209,7 @@ mv wrfvar_output wrfvar_output_d02
 
 ```
 
-Run WRFDA 3DVAR for domain 3
+# Run WRFDA 3DVAR for domain 3
 
 ```
 cp /lus/ftp/gfs/wrf/wrfda/CASE/namelist/namelist.input_d3 namelist.input
