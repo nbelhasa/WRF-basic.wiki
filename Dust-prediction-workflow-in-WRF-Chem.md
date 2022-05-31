@@ -29,6 +29,7 @@ Directories in order of importance and use:
 ```
 cd main
 ls
+
 ``
 you'll find two types of files one with the suffix .F and another with .f90
 the .F files belong to the original source code of WRF and .f90 files are created when we issue the compile command. This means that if you want to make any changes to the code of the model you should edit the .F files. Remember that when you issue the `clean` command all .f90 files are deleted and will be lost at the time of compilation.  
