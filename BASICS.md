@@ -25,7 +25,7 @@ module load ncview
 module load cray-netcdf
 module load cray-hdf5
 source /lus/home/$USER/METplus-tutorial/METplus-4.0.0_TutorialSetup.sh
-
+export WORK=/lus/work/$USER
 ```
 Include this line at the top of your script (all future directories created will be readable for others)
 
