@@ -66,4 +66,10 @@ ls */*exe
 for idealized cases
 * ideal.exe (ideal case initialization)
 
+Create a Symbolic link 
 
+```
+cd .. 
+rm -rf WRFV3
+ln -s /lus/work/$USER/wrf/wrfbase WRFV3
+```
