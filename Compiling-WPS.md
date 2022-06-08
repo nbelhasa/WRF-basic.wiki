@@ -1,7 +1,7 @@
 
 Change directory and copy zipped file to your home directory for safe keeping
 ```
-cd /lus/scratch/$USER/wrf
+cd /lus/work/$USER/wrf
 cp /lus/home/ashalaby/WPS-4.2_mine.tar /lus/home/$USER/wrf/code/
 ```
 
@@ -28,7 +28,7 @@ mv WPS-4.2_mine wps
 
 Create soft link (Symbolic link): A link is a pointer to a file. Creating links is a kind of shortcuts to access a file. Links allow more than one file name to refer to the same file, elsewhere. 
 ```
-ln -sf /lus/scratch/$USER/wrf/wrfbase WRFV3
+ln -sf /lus/work/$USER/wrf/wrfbase WRFV3
 ```
 change directory and compile: 
 (assuming this WRF compiled, check for wrf.exe and real.exe in main)
