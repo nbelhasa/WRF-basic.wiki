@@ -53,6 +53,11 @@ The compilation will take more than an hour approximately. Open another terminal
 After the process is complete you will find new .exe files in the (run) directory including
 `wrf.exe`, `tc.exe`, `real.exe`, `ndown.exe`, ...
 
+You can check by executing this line
+```
+ls */*exe
+```
+
 * wrf.exe (model executable)
 * real.exe (real data initialization)
 * ndown.exe (one-way nesting)
