@@ -1,3 +1,14 @@
+```
+CREATING DIRECTORIES AND NEW MODEL SIMULATIONS MUST BE DONE IN "WORK" INSTEAD OF SCRATCH
+
+SCRATCH WILL BE DELETED AUTOMATICALLY AND SHOULD STRICTLY BE USED TO RUN
+
+ALL WIKI PAGES WILL BE ADJUSTED BASED ON THIS
+```
+
+***
+
+
 **BASICS**
 * [Setting .bashrc](https://github.com/nbelhasa/WRF-basic/wiki/BASICS#setting-the-environment)
 * [CHMOD permissions](https://github.com/nbelhasa/WRF-basic/wiki/BASICS#chmod-permissions)
