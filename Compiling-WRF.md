@@ -66,7 +66,8 @@ ls */*exe
 for idealized cases
 * ideal.exe (ideal case initialization)
 
-Create a Symbolic link 
+
+Create soft link (Symbolic link): A link is a pointer to a file. Creating links is a kind of shortcuts to access a file. Links allow more than one file name to refer to the same file, elsewhere. 
 
 ```
 cd .. 
