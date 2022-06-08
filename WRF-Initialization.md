@@ -90,7 +90,7 @@ The WRF/ directory contains:
 The WRF modeling system is able to create idealized simulations, though most users are interested in the real-data cases. To initiate a real-data case, the domain's physical location on the globe and the static information for that location must be created. This requires a data set that includes such fields as topography and land use catergories. 
 
 ```
-cd /lus/scratch/$USER/wrf/wps/
+cd /lus/work/$USER/wrf/wps/
 cp -r /lus/home/nalshamsi/wrf/code/WPS_GEOG  /lus/home/$USER/wrf/code/
 cp -r  /lus/home/$USER/wrf/code/WPS_GEOG .
 ```
@@ -111,7 +111,7 @@ The National Centers for Environmental Prediction (NCEP) run the Global Forecast
 Go back to your DATA directory and create a soft link to the data available (It is always a good idea to link your files instead of copying them). 
 
 ```
-cd /lus/scratch/$USER/wrf/
+cd /lus/work/$USER/wrf/
 mkdir DATA 
 cd DATA/
 ln -sf /lus/work/wrf/datainput/GFS5 inputGFS
@@ -121,14 +121,14 @@ ln -sf /lus/work/wrf/datainput/GFS5 inputGFS
 
 If you want to keep a log of the output use:
 ```
-cd /lus/scratch/$USER/wrf/wps/
+cd /lus/work/$USER/wrf/wps/
 ./geogrid.exe >& log.geogrid
 ```
 
 or if you would like to see the output on the screen: 
 
 ```
-cd /lus/scratch/$USER/wrf/wps/
+cd /lus/work/$USER/wrf/wps/
 ./geogrid.exe
 ```
 
@@ -150,7 +150,8 @@ Three files should be created because we denied a nested domain in namelist.wps.
 If you successfully created a geo_em* file for each domain, then you are ready to prepare to run ungrib. Start by linking in the input GFS data:
 
 ```
-./link_grib.csh /lus/scratch/$USER/wrf/DATA/inputGFS
+
+./link_grib.csh /lus/work/$USER/wrf/DATA/inputGFS
 ```
 
 Then link to the correct Vtable (GFS, for this case):
@@ -193,13 +194,13 @@ You should now have files with the prefix met_em* for each of the time periods f
 You are now ready to run WRF. Move into the WRF directory, and then into either the run/
 
 ```
-cd /lus/scratch/nalshamsi/wrf/wrfbase/run
+cd /lus/work/$USER/wrf/wrfbase/run
 ```
 
 Before running the "real" program, you need to make all necessary changes to reflect your particular case to the namelist.input file. Once that is complete, you need to copy or link your met_em* files into the working directory:
 
 ```
-ln -sf /lus/scratch/nalshamsi/wrf/wps/met_em* .
+ln -sf /lus/work/$USER/wrf/wps/met_em* .
 ```
 
 change the namelist.input: start and end year, month, day, hour 
@@ -279,7 +280,7 @@ to the line bellow to match metgrid levels produced earlier
 running real.exe requires the script real.pbs and wrf2.pbs. To obtain the scripts: 
 
 ```
-cp /lus/home/nalshamsi/wrf/code/*pbs /lus/home/$USER/wrf/code/
+cp /lus/home/nalshamsi/wrf/code/*pbs /lus/work/$USER/wrf/code/
 cp /lus/home/$USER/wrf/code/*pbs .
 
 ```
