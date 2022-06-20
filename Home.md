@@ -20,8 +20,8 @@ ALL WIKI PAGES WILL BE ADJUSTED BASED ON THIS
 **WRF**
 
 * Step 1: [Compiling WRF](https://github.com/nbelhasa/WRF-basic/wiki/Compiling-WRF)  `changes made for WORK dir`
-* Step 2: [Compiling WPS](https://github.com/nbelhasa/WRF-basic/wiki/Compiling-WPS)  `NOT DONE`
-* Step 3: [WRF Initialization](https://github.com/nbelhasa/WRF-basic/wiki/WRF-Initialization)
+* Step 2: [Compiling WPS](https://github.com/nbelhasa/WRF-basic/wiki/Compiling-WPS)  `changes made for WORK dir`
+* Step 3: [WRF Initialization](https://github.com/nbelhasa/WRF-basic/wiki/WRF-Initialization) `NOT DONE`
 * WRF Data Assimilation 
   * [3DVAR](https://github.com/nbelhasa/WRF-basic/wiki/Set-up-WRFDA-3DVAR-run-for-the-case-on-July-17,-2021) - Basic theory can be found [Here](https://github.com/nbelhasa/WRF-basic/blob/main/WRFDA.pdf)
   * [Cold Start](https://github.com/nbelhasa/WRF-basic/wiki/COLD-START:-Run-WRFDA-with-3-Hour-Cycle-at-2021071600Z-for-the-case-on-July-16,-2021) - Theory can be downloaded [Here](https://github.com/nbelhasa/WRF-basic/blob/main/WRFDA.pdf)
